@@ -1,0 +1,38 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: file:/config-repo
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.netflix.discovery: WARN
+    com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient: ERROR
+    com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient: ERROR
+    org.springframework.cloud.netflix.eureka: WARN

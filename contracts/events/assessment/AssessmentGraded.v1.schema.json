@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AssessmentGraded",
+  "description": "Topic assessment.events, key learnerId, sent by enrollment-assessment-service",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "AssessmentGraded"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "attemptId",
+        "assessmentId",
+        "assessmentTitle",
+        "learnerId",
+        "courseId",
+        "score",
+        "passed"
+      ],
+      "properties": {
+        "attemptId": {
+          "type": "integer"
+        },
+        "assessmentId": {
+          "type": "integer"
+        },
+        "assessmentTitle": {
+          "type": "string"
+        },
+        "learnerId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "courseId": {
+          "type": "integer"
+        },
+        "score": {
+          "type": "string",
+          "description": "For display, for example \"87.5%\""
+        },
+        "passed": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,98 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 64px;
+  padding: 0 32px;
+  background: var(--color-nav);
+  color: white;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #3b82f6;
+  font-size: 15px;
+}
+.links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.link {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  color: #dbe3f0;
+  font-size: 15px;
+  text-decoration: none;
+}
+.link:hover {
+  color: white;
+}
+.link[aria-current="page"] {
+  color: white;
+  border-bottom-color: #60a5fa;
+}
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 18px;
+  border-left: 1px solid rgb(255 255 255 / 0.15);
+}
+.userText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.userName {
+  font-size: 14px;
+  font-weight: 600;
+}
+.userRole {
+  font-size: 12px;
+  color: #9fb3cf;
+  text-transform: capitalize;
+}
+.logout {
+  margin-left: 4px;
+  padding: 6px 10px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 6px;
+  background: transparent;
+  color: #dbe3f0;
+  font-size: 13px;
+  cursor: pointer;
+}
+.logout:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .nav {
+    padding: 0 16px;
+  }
+  .links {
+    gap: 14px;
+  }
+  .userText {
+    display: none;
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EnrollmentCancelled",
+  "description": "Topic enrollment.events, key learnerId, sent by enrollment-assessment-service",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "EnrollmentCancelled"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "enrollmentId",
+        "learnerId",
+        "courseId"
+      ],
+      "properties": {
+        "enrollmentId": {
+          "type": "integer"
+        },
+        "learnerId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "courseId": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProgressInitialized",
+  "description": "DRAFT (optional saga step, to agree with M4). Topic enrollment.events, key enrollmentId, sent by content-service in reply to InitializeProgress",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "ProgressInitialized"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "sagaId",
+        "enrollmentId",
+        "learnerId",
+        "courseId"
+      ],
+      "properties": {
+        "sagaId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enrollmentId": {
+          "type": "integer"
+        },
+        "learnerId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "User id from identity-service"
+        },
+        "courseId": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

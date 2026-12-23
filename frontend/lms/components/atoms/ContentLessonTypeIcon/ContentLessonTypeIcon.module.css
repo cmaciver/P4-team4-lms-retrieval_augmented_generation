@@ -1,0 +1,21 @@
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.box svg {
+  width: 18px;
+  height: 18px;
+}
+.content {
+  background: var(--color-icon-soft);
+  color: var(--color-icon);
+}
+.assessment {
+  background: var(--color-assess-soft);
+  color: var(--color-assess);
+}

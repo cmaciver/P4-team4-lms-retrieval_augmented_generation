@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReviewModerated",
+  "description": "Topic review.events, key courseId, sent by review-service",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "ReviewModerated"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "reviewId",
+        "learnerId",
+        "courseId",
+        "status"
+      ],
+      "properties": {
+        "reviewId": {
+          "type": "integer"
+        },
+        "learnerId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "courseId": {
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "PENDING",
+            "APPROVED",
+            "REJECTED"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

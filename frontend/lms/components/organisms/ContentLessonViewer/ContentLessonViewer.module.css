@@ -1,0 +1,82 @@
+.video {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  aspect-ratio: 16 / 9; /* keeps the video shape at any width */
+  border-radius: 10px;
+  background: #0f172a;
+  color: #94a3b8;
+  font-size: 14px;
+}
+.video svg {
+  width: 56px;
+  height: 56px;
+  color: white;
+}
+
+.reading {
+  padding: 24px 28px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.reading p {
+  margin: 0 0 16px;
+}
+.reading p:last-child {
+  margin-bottom: 0;
+}
+
+.resource {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.resourceText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+.resourceText strong {
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+/* real players: YouTube (iframe) or a video file */
+.player {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #0f172a;
+}
+.player iframe,
+.player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.documentWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pdf {
+  width: 100%;
+  height: 640px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: white;
+}

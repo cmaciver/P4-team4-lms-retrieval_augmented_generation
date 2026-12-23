@@ -1,0 +1,44 @@
+.wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: white;
+}
+.table {
+  width: 100%;
+  font-size: 14px;
+}
+.table th {
+  padding: 12px 16px;
+  background: var(--color-surface-muted);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-align: left;
+  text-transform: uppercase;
+}
+.table td {
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border);
+}
+.name {
+  display: block;
+  font-weight: 600;
+}
+.email {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 180px;
+}
+.progress > :first-child {
+  flex: 1;
+}
+.muted {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}

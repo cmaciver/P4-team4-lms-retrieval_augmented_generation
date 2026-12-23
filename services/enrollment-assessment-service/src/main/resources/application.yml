@@ -1,0 +1,135 @@
+server:
+  port: ${SERVER_PORT:8084}
+
+spring:
+  application:
+    name: enrollment-assessment-service
+  config:
+    import: ${SPRING_CONFIG_IMPORT:optional:configserver:}
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/enrollment_db?createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  ai:
+    model:
+      chat: ${AI_CHAT_MODEL:stub}
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      api-key: ${OPENAI_API_KEY:not-set}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${AI_MODEL:gpt-4o-mini}
+          temperature: 0.2
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+
+    consumer:
+      group-id: enrollment-assessment-service
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        metadata.max.age.ms: 30000   # notice new topic partitions within 30 s (default 5 min)
+
+    listener:
+      ack-mode: record
+
+# Login tokens: the secret every service shares with identity-service (32+ characters)
+lms:
+  jwt:
+    secret: ${LMS_JWT_SECRET:${JWT_SECRET}}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE:http://localhost:8761/eureka/}
+    register-with-eureka: true
+    fetch-registry: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+  tracing:
+    sampling:
+      probability: 1.0
+
+  otlp:
+    tracing:
+      endpoint: ${OTLP_TRACES_ENDPOINT:http://localhost:4318/v1/traces}
+
+logging:
+  level:
+    com.project3.lms: INFO
+    org.springframework.kafka: INFO
+    org.hibernate.SQL: WARN
+
+outbox:
+  publisher:
+    fixed-delay: 5000
+
+app:
+  content:
+    url: ${CONTENT_URL:http://localhost:8083}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      contentService:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 20
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        ignoreExceptions:
+          - java.lang.IllegalArgumentException
+      llm:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 30s
+  timelimiter:
+    instances:
+      contentService:
+        timeoutDuration: 2s
+      llm:
+        timeoutDuration: 15s

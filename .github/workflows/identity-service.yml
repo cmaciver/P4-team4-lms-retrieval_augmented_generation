@@ -1,0 +1,21 @@
+name: identity-service
+
+on:
+  pull_request:
+    paths: ["services/identity-service/**", "contracts/**", ".github/workflows/identity-service.yml", ".github/workflows/backend-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["services/identity-service/**", "contracts/**", ".github/workflows/identity-service.yml", ".github/workflows/backend-ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: identity-service-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: ./.github/workflows/backend-ci.yml
+    with:
+      service: identity-service

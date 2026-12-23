@@ -1,0 +1,21 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 26px;
+  border: 1px solid #93c5fd;
+  border-radius: 12px;
+  background: white;
+}
+.heading {
+  font-size: 18px;
+  font-weight: 700;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.note {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}

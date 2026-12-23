@@ -1,0 +1,11 @@
+package com.project3.lms.identity.repository;
+
+import com.project3.lms.identity.domain.Role;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface RoleRepository extends JpaRepository<Role, UUID> {
+    Optional<Role> findByName(Role.RoleName name);
+}

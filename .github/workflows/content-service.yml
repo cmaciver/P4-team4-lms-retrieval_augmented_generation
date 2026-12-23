@@ -1,0 +1,21 @@
+name: content-service
+
+on:
+  pull_request:
+    paths: ["services/content-service/**", "contracts/**", ".github/workflows/content-service.yml", ".github/workflows/backend-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["services/content-service/**", "contracts/**", ".github/workflows/content-service.yml", ".github/workflows/backend-ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-service-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: ./.github/workflows/backend-ci.yml
+    with:
+      service: content-service

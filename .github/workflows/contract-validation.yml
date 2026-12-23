@@ -1,0 +1,61 @@
+name: contract-validation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    paths: ["contracts/**", ".github/workflows/contract-validation.yml"]
+  push:
+    branches: [main]
+    paths: ["contracts/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  schemas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema openapi-spec-validator
+      - name: Event schemas are valid
+        run: |
+          python - <<'PY'
+          import glob, json
+          from jsonschema import Draft202012Validator
+          files = glob.glob("contracts/events/**/*.json", recursive=True)
+          for f in files:
+              Draft202012Validator.check_schema(json.load(open(f)))
+          print(len(files), "event schemas ok")
+          PY
+      - name: OpenAPI files are valid
+        run: |
+          for f in contracts/openapi/*/openapi.json; do
+            openapi-spec-validator "$f"
+          done
+
+  # a breaking label approves the change
+  breaking-changes:
+    if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'breaking')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: No breaking API changes against the target branch
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          status=0
+          for f in contracts/openapi/*/openapi.json; do
+            if git cat-file -e "$BASE:$f" 2>/dev/null; then
+              git show "$BASE:$f" > /tmp/base.json
+              docker run --rm -v /tmp/base.json:/base.json -v "$PWD/$f:/head.json" tufin/oasdiff \
+                breaking /base.json /head.json --fail-on ERR || status=1
+            fi
+          done
+          exit $status

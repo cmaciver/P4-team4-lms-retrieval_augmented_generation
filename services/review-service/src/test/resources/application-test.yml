@@ -1,0 +1,13 @@
+spring:
+  cloud:
+    config:
+      enabled: false
+# no Eureka or Tempo in tests
+eureka:
+  client:
+    enabled: false
+management:
+  otlp:
+    tracing:
+      export:
+        enabled: false

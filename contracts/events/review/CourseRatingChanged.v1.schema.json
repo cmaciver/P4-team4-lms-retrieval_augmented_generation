@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CourseRatingChanged",
+  "description": "Topic review.events, key courseId, sent by review-service",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "CourseRatingChanged"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "courseId",
+        "reviewCount"
+      ],
+      "properties": {
+        "courseId": {
+          "type": "integer"
+        },
+        "averageRating": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "reviewCount": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

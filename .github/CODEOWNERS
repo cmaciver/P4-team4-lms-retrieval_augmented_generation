@@ -1,0 +1,13 @@
+* @cmaciver @sathvikavulapati
+/services/identity-service/ @cmaciver
+/services/course-catalog-service/ @Hashimiite
+/services/content-service/ @ChrisParisapogu
+/services/enrollment-assessment-service/ @Ultima127
+/services/review-service/ @Hashimiite
+/services/notification-reporting-service/ @sathvikavulapati
+/platform/ @cmaciver
+/infrastructure/ @cmaciver @sathvikavulapati
+/.github/ @cmaciver @sathvikavulapati
+/observability/ @sathvikavulapati
+/tests/e2e/ @sathvikavulapati
+/contracts/ @cmaciver @Hashimiite @ChrisParisapogu @Ultima127 @sathvikavulapati

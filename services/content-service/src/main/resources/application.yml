@@ -1,0 +1,137 @@
+# Local defaults. The config server (config-repo/) overrides these per environment.
+server:
+  port: ${SERVER_PORT:8083}          # placeholder: confirm the port plan with M1
+  shutdown: graceful
+
+spring:
+  application:
+    name: content-service              # also the file name in config-repo/ and the name in Eureka
+  config:
+    # Fetch settings from the config server. "optional:" = still start if it is down (uses the values below).
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/content_db}
+    username: ${DB_USER:content}
+    password: ${DB_PASSWORD:content}
+  jpa:
+    hibernate:
+      ddl-auto: validate              # Flyway owns the schema; Hibernate only checks it
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC                        # store every time in UTC
+        type.preferred_instant_jdbc_type: TIMESTAMP # Instant <-> DATETIME(6)
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      acks: all                       # Kafka confirms the message is stored
+      properties:
+        enable.idempotence: true      # a retried send cannot create a duplicate
+    consumer:
+      group-id: content-service
+      auto-offset-reset: earliest     # a new consumer group starts from the oldest message
+      enable-auto-commit: false       # only mark a message read after our code finished
+      properties:
+        # Notice new partitions within 30 s (default 5 min). Other services create topics like
+        # enrollment.events with 3 partitions; if we start first we only see 1 until this refresh.
+        metadata.max.age.ms: 30000
+    listener:
+      auto-startup: ${app.messaging.enabled}
+      observation-enabled: true       # consuming a message continues the sender's trace
+    template:
+      observation-enabled: true       # sending a message carries the trace along
+    admin:
+      auto-create: ${app.messaging.enabled}   # create our topics at startup (see KafkaConfig)
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Roles come from the token's "roles" claim, e.g. ["TRAINER"] -> ROLE_TRAINER
+          authorities-claim-name: roles
+          authority-prefix: ROLE_
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true                 # /actuator/health/liveness and /readiness
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true    # response-time buckets, so Grafana can show p95
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLING_PROBABILITY:1.0}   # 1.0 = trace every request (dev)
+  otlp:
+    tracing:
+      # Tempo; in Docker: http://tempo:4318/v1/traces (both env names used in the team are accepted)
+      endpoint: ${OTLP_TRACING_ENDPOINT:${OTLP_TRACES_ENDPOINT:http://localhost:4318/v1/traces}}
+
+# Logs: one JSON object per line (Alloy ships container output to Loki), with traceId and spanId.
+# Same as notification-reporting-service. The correlation pattern is the plain-text fallback.
+logging:
+  structured:
+    format:
+      console: logstash
+  pattern:
+    correlation: "[${spring.application.name:},traceId=%X{traceId:-},spanId=%X{spanId:-}] "
+
+# Service registry. The gateway finds us here as lb://content-service. In Docker, register by IP
+# (the container's hostname can't be reached from other containers).
+eureka:
+  client:
+    service-url:
+      # EUREKA_URL, or the EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE the team compose sets (read by name here
+      # so it works whichever way Spring binds that env variable)
+      defaultZone: ${EUREKA_URL:${EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE:http://localhost:8761/eureka/}}
+  instance:
+    prefer-ip-address: true
+
+# Login tokens: same format and settings as course-catalog-service (HS256, shared secret).
+lms:
+  jwt:
+    secret: ${LMS_JWT_SECRET:${JWT_SECRET}}   # same secret as identity-service; 32+ characters; never commit it
+    issuer: ${LMS_JWT_ISSUER:p2-lms}           # checked only when a token has an issuer
+    jwk-set-uri: ${JWKS_URI:}                  # identity-service public keys, if it switches to RS256
+
+app:
+  # Kafka. Rules and topic names: contracts/events/README.md
+  messaging:
+    # Master switch for listeners, topic creation and the outbox relay. Off until Kafka runs locally.
+    # While off, outgoing messages wait safely in outbox_event and are sent once it is switched on.
+    enabled: ${KAFKA_ENABLED:${KAFKA_LISTENERS_ENABLED:false}}
+    partitions: 3
+    replicas: 1
+    consumer-retries: 3               # then <topic>.DLT
+    consumer-retry-interval-ms: 1000
+    outbox-batch-size: 50
+    outbox-polling-interval-ms: 1000
+    send-timeout-ms: 10000
+  saga:
+    initialize-progress:
+      # Optional saga step from M4 (contracts/events/enrollment/InitializeProgress.v1.schema.json). Still to be decided.
+      enabled: ${SAGA_INITIALIZE_PROGRESS_ENABLED:false}
+  content:
+    # Longest lesson text handed to AI quiz drafting (HLD guardrail: 8,000 characters)
+    ai-text-max-chars: 8000
+  seed:
+    enabled: false                    # true loads db/seed/data-dev.sql (dev only)
+
+---
+# Local runs only: ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+spring:
+  config:
+    activate:
+      on-profile: local
+lms:
+  jwt:
+    secret: ${LMS_JWT_SECRET:${JWT_SECRET:local-dev-secret-change-me-32-bytes-min}}

@@ -1,0 +1,115 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.progress {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: white;
+}
+.question[data-missing] {
+  border-color: #fca5a5;
+}
+.legend {
+  display: flex;
+  gap: 12px;
+  float: left;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 600;
+}
+.number {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-assess-soft);
+  color: var(--color-assess);
+  font-size: 13px;
+  font-weight: 700;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  clear: both;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.option:hover {
+  background: var(--color-surface-muted);
+}
+.option[data-checked] {
+  border-color: var(--color-primary);
+  background: var(--color-info-soft);
+}
+.option input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+.missing {
+  font-size: 13px;
+  color: var(--color-danger);
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: white;
+  text-align: center;
+}
+.pass {
+  border-top: 6px solid var(--color-success);
+}
+.fail {
+  border-top: 6px solid var(--color-assess);
+}
+.resultLabel {
+  font-size: 18px;
+  font-weight: 700;
+}
+.score {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.pass .score {
+  color: var(--color-success);
+}
+.fail .score {
+  color: var(--color-assess);
+}
+.resultText {
+  color: var(--color-text-muted);
+}
+.resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}

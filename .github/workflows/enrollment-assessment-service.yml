@@ -1,0 +1,21 @@
+name: enrollment-assessment-service
+
+on:
+  pull_request:
+    paths: ["services/enrollment-assessment-service/**", "contracts/**", ".github/workflows/enrollment-assessment-service.yml", ".github/workflows/backend-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["services/enrollment-assessment-service/**", "contracts/**", ".github/workflows/enrollment-assessment-service.yml", ".github/workflows/backend-ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: enrollment-assessment-service-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: ./.github/workflows/backend-ci.yml
+    with:
+      service: enrollment-assessment-service

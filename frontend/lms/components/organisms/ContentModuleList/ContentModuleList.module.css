@@ -1,0 +1,21 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}

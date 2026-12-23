@@ -1,0 +1,61 @@
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+  padding: 22px 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: white;
+}
+.average {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 120px;
+}
+.big {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+}
+.count {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.bars {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 240px;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.barLabel {
+  width: 32px;
+  color: var(--color-text-muted);
+}
+.track {
+  flex: 1;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+}
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--color-star);
+}
+.barCount {
+  width: 24px;
+  text-align: right;
+  color: var(--color-text-muted);
+}

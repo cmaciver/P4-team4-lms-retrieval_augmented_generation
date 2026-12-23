@@ -1,0 +1,42 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: white;
+}
+.review[data-mine] {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.name {
+  font-weight: 600;
+}
+.you {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+.date {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.comment {
+  line-height: 1.6;
+}

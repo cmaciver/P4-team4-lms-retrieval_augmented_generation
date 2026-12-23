@@ -1,0 +1,55 @@
+
+spring:
+  application:
+    name: saga-orchestrator
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/saga_db?createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+
+    consumer:
+      group-id: saga-orchestrator
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+
+app:
+  saga:
+    enabled: true
+
+    enrollment:
+      timeout-seconds: 60
+      max-retries: 5
+
+    topics:
+      enrollment-commands: enrollment.commands
+      enrollment-events: enrollment.events
+      progress-commands: progress.commands
+      progress-events: progress.events
+
+  outbox:
+    enabled: true
+    polling-interval-ms: 1000
+    batch-size: 50
+    max-retries: 10
+
+server:
+  port: 8090
+

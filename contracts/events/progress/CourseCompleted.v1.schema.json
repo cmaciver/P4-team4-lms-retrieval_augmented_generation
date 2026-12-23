@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CourseCompleted",
+  "description": "Topic progress.events, key learnerId, sent by content-service when every required lesson is complete (always after that learner's last LessonCompleted)",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "CourseCompleted"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "learnerId",
+        "courseId",
+        "requiredLessons",
+        "completedAt"
+      ],
+      "properties": {
+        "learnerId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "User id from identity-service"
+        },
+        "courseId": {
+          "type": "integer"
+        },
+        "requiredLessons": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,44 @@
+services:
+  config-server:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS: file:/config-repo/prod
+    volumes:
+      - ../../config-repo/prod:/config-repo/prod:ro
+
+  discovery-server:
+    restart: unless-stopped
+    ports: !reset []
+
+  api-gateway:
+    container_name: !reset null
+    ports: !reset []
+    deploy:
+      replicas: 2
+
+  identity-service:
+    container_name: !reset null
+    deploy:
+      replicas: 2
+
+  course-catalog-service:
+    container_name: !reset null
+    deploy:
+      replicas: 2
+
+  enrollment-assessment-service:
+    container_name: !reset null
+    deploy:
+      replicas: 2
+
+  lms-ui:
+    restart: unless-stopped
+    ports: !reset []
+
+  lms-mysql:
+    ports: !reset []
+
+  kafka:
+    restart: unless-stopped
+    ports: !reset []

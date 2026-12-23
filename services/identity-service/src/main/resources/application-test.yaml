@@ -1,0 +1,8 @@
+spring:
+  kafka:
+    producer:
+      bootstrap-servers: localhost:9092
+security:
+  jwt:
+    secret: test-secret-test-secret-test-secret-test-secret-123456
+    expiration-ms: 3600000

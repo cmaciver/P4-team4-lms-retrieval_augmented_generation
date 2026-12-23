@@ -1,0 +1,5 @@
+-- Registration looks the role up by name, so these rows must exist.
+INSERT INTO role (id, name) VALUES
+    (X'00000000000000000000000000000001', 'ADMIN'),
+    (X'00000000000000000000000000000002', 'TRAINER'),
+    (X'00000000000000000000000000000003', 'LEARNER');

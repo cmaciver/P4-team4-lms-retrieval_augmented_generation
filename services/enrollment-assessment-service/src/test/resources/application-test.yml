@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    config:
+      enabled: false
+  kafka:
+    listener:
+      auto-startup: false   # tests hand messages to the listeners themselves
+# no Eureka in tests
+eureka:
+  client:
+    enabled: false
+# tests read the outbox; nothing should send it
+outbox:
+  publisher:
+    fixed-delay: 3600000
+saga:
+  timeout-check-ms: 3600000

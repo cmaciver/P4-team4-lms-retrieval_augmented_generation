@@ -1,0 +1,27 @@
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: var(--color-primary);
+}
+.icon svg {
+  width: 17px;
+  height: 17px;
+}
+.icon[data-category="assessments"] {
+  background: #ecfdf5;
+  color: #047857;
+}
+.icon[data-category="reviews"] {
+  background: #fff7ed;
+  color: #c2410c;
+}
+.icon[data-category="announcements"] {
+  background: #f1f5f9;
+  color: #475569;
+}

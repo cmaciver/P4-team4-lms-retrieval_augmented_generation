@@ -1,0 +1,273 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    circuitbreaker:
+      bulkhead:
+        resilience4j:
+          enabled: false
+    gateway:
+      server:
+        webflux:
+          routes:
+            # The frontend calls /api/v1/... The first match wins, so the catalog (all of /courses/**) comes last.
+            - id: ui-identity
+              uri: lb://identity-service
+              predicates:
+                - Path=/api/v1/auth/**,/api/v1/users/**,/api/v1/admin/users/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: identity
+                    fallbackUri: forward:/fallback
+                - &retry
+                  name: Retry
+                  args:
+                    retries: 2
+                    methods: GET,HEAD
+                    series:
+                    statuses: BAD_GATEWAY,SERVICE_UNAVAILABLE
+                    exceptions: java.net.ConnectException,java.net.NoRouteToHostException,java.net.UnknownHostException
+                    backoff:
+                      firstBackoff: 50ms
+                      maxBackoff: 200ms
+                      factor: 2
+                      basedOnPreviousValue: false
+            - id: ui-review
+              uri: lb://review-service
+              predicates:
+                - Path=/api/v1/reviews/**,/api/v1/admin/reviews/**,/api/v1/courses/*/reviews/**,/api/v1/courses/*/rating,/api/v1/courses/*/rating-summary,/api/v1/enrollments/*/reviews,/api/v1/enrolments/*/reviews
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: review
+                    fallbackUri: forward:/fallback
+                - *retry
+            - id: ui-enrollment
+              uri: lb://enrollment-assessment-service
+              predicates:
+                - Path=/api/v1/enrollments/**,/api/v1/courses/*/enrollments/**,/api/v1/courses/*/assessments/**,/api/v1/modules/*/assessments/**,/api/v1/assessments/**,/api/v1/attempts/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: enrollment
+                    fallbackUri: forward:/fallback
+                - *retry
+            - id: ui-content
+              uri: lb://content-service
+              predicates:
+                - Path=/api/v1/courses/*/content,/api/v1/courses/*/modules/**,/api/v1/courses/*/progress,/api/v1/modules/**,/api/v1/lessons/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: content
+                    fallbackUri: forward:/fallback
+                - *retry
+            - id: ui-notification
+              uri: lb://notification-reporting-service
+              predicates:
+                - Path=/api/v1/notifications/**,/api/v1/admin/reports/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: notification
+                    fallbackUri: forward:/fallback
+                - *retry
+            - id: ui-catalog
+              uri: lb://course-catalog-service
+              predicates:
+                - Path=/api/v1/courses/**,/api/v1/admin/courses/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: catalog
+                    fallbackUri: forward:/fallback
+                - *retry
+            # Per-service prefixes. Catalog, content and review map /catalog, /content and /review to /api/v1 themselves.
+            - id: identity-service
+              uri: lb://identity-service
+              predicates:
+                - Path=/api/identity/**
+              filters:
+                - StripPrefix=2
+                - name: CircuitBreaker
+                  args:
+                    name: identity
+                    fallbackUri: forward:/fallback
+                - *retry
+            - id: course-catalog-service
+              uri: lb://course-catalog-service
+              predicates:
+                - Path=/api/catalog/**
+              filters:
+                - StripPrefix=1
+                - name: CircuitBreaker
+                  args:
+                    name: catalog
+                    fallbackUri: forward:/fallback
+                - *retry
+            - id: content-service
+              uri: lb://content-service
+              predicates:
+                - Path=/api/content/**
+              filters:
+                - StripPrefix=1
+                - name: CircuitBreaker
+                  args:
+                    name: content
+                    fallbackUri: forward:/fallback
+                - *retry
+            - id: enrollment-assessment-service
+              uri: lb://enrollment-assessment-service
+              predicates:
+                - Path=/api/enrollment/**
+              filters:
+                - StripPrefix=2
+                - name: CircuitBreaker
+                  args:
+                    name: enrollment
+                    fallbackUri: forward:/fallback
+                - *retry
+            - id: review-service
+              uri: lb://review-service
+              predicates:
+                - Path=/api/review/**
+              filters:
+                - StripPrefix=1
+                - name: CircuitBreaker
+                  args:
+                    name: review
+                    fallbackUri: forward:/fallback
+                - *retry
+            - id: notification-reporting-service
+              uri: lb://notification-reporting-service
+              predicates:
+                - Path=/api/notification/**
+              filters:
+                - StripPrefix=2
+                - name: CircuitBreaker
+                  args:
+                    name: notification
+                    fallbackUri: forward:/fallback
+                - *retry
+            - id: identity-docs
+              uri: lb://identity-service
+              predicates:
+                - Path=/docs/identity
+              filters:
+                - SetPath=/v3/api-docs
+                - *retry
+            - id: catalog-docs
+              uri: lb://course-catalog-service
+              predicates:
+                - Path=/docs/catalog
+              filters:
+                - SetPath=/v3/api-docs
+                - *retry
+            - id: content-docs
+              uri: lb://content-service
+              predicates:
+                - Path=/docs/content
+              filters:
+                - SetPath=/v3/api-docs
+                - *retry
+            - id: enrollment-docs
+              uri: lb://enrollment-assessment-service
+              predicates:
+                - Path=/docs/enrollment
+              filters:
+                - SetPath=/v3/api-docs
+                - *retry
+            - id: review-docs
+              uri: lb://review-service
+              predicates:
+                - Path=/docs/review
+              filters:
+                - SetPath=/v3/api-docs
+                - *retry
+            - id: notification-docs
+              uri: lb://notification-reporting-service
+              predicates:
+                - Path=/docs/notification
+              filters:
+                - SetPath=/v3/api-docs
+                - *retry
+          httpclient:
+            connect-timeout: 1000
+            response-timeout: 20s
+
+# Must be the same secret identity-service signs with. Compose passes JWT_SECRET from infrastructure/docker/.env.
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    healthcheck:
+      enabled: true
+    jersey:
+      enabled: false
+  instance:
+    hostname: localhost
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: ${OTLP_TRACES_ENDPOINT:http://localhost:4318/v1/traces}
+
+logging:
+  level:
+    com.netflix.discovery: WARN
+    com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient: ERROR
+    com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient: ERROR
+    org.springframework.cloud.netflix.eureka: WARN
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 20
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+  timelimiter:
+    configs:
+      default:
+        timeoutDuration: 20s
+
+lms:
+  rate-limit:
+    per-user: ${RATE_LIMIT_PER_USER:100}
+    auth-per-ip: ${RATE_LIMIT_AUTH_PER_IP:20}
+    trusted-proxies: ${RATE_LIMIT_TRUSTED_PROXIES:}
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: identity
+        url: /docs/identity
+      - name: catalog
+        url: /docs/catalog
+      - name: content
+        url: /docs/content
+      - name: enrollment
+        url: /docs/enrollment
+      - name: review
+        url: /docs/review
+      - name: notification
+        url: /docs/notification

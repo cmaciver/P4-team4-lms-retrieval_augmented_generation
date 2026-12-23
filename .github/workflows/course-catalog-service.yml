@@ -1,0 +1,21 @@
+name: course-catalog-service
+
+on:
+  pull_request:
+    paths: ["services/course-catalog-service/**", "contracts/**", ".github/workflows/course-catalog-service.yml", ".github/workflows/backend-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["services/course-catalog-service/**", "contracts/**", ".github/workflows/course-catalog-service.yml", ".github/workflows/backend-ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: course-catalog-service-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: ./.github/workflows/backend-ci.yml
+    with:
+      service: course-catalog-service

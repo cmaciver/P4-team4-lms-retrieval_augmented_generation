@@ -1,0 +1,32 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: discovery-server
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    # Standalone mode: do not register with itself, do not fetch registry
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  server:
+    # Self-preservation: keep enabled in dev; adjust thresholds if instances drop too slowly
+    enable-self-preservation: true
+    # How often (ms) to evict expired instances; default 60000, lower for faster cleanup
+    eviction-interval-timer-in-ms: 10000
+    # Renewal threshold: trigger self-preservation only when renewal rate drops below 50%
+    renewal-percent-threshold: 0.5
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

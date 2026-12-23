@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReviewDeleted",
+  "description": "Topic review.events, key courseId, sent by review-service",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "ReviewDeleted"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "reviewId",
+        "enrollmentId",
+        "learnerId",
+        "courseId",
+        "rating"
+      ],
+      "properties": {
+        "reviewId": {
+          "type": "integer"
+        },
+        "enrollmentId": {
+          "type": "integer"
+        },
+        "learnerId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "courseId": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

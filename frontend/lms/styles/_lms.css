@@ -1,0 +1,22 @@
+/* Original team palette. Newer colors live in tokens.css. No element styles here: each component styles itself. */
+:root {
+    font-family: Verdana, sans-serif;
+
+    /* use with "var(--white);" */
+    --white: #f0f3fb;
+    --black: #010106;
+
+    --grey-1: #d3d7e5;
+    --grey-2: #acb1be;
+    --grey-3: #7c808c;
+    --grey-4: #494d58;
+    --grey-5: #2a2d38;
+
+    --blue-primary: #566CC8; /* oklch(0.5597 0.1441 270.99) */
+    --blue-secondary: #34499F;
+    
+    /* may just use these for success/fail indicators*/
+    --accent-teal: #21a161;
+    --accent-red: #d81e4d;
+
+}

@@ -1,0 +1,57 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.required {
+  color: #b91c1c;
+}
+.hint {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.error {
+  font-size: 13px;
+  color: #b91c1c;
+}
+
+/* style whatever input is inside the field */
+.field input[type="text"],
+.field input[type="url"],
+.field input[type="number"],
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="search"],
+.field select,
+.field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-text);
+}
+.field textarea {
+  line-height: 1.6;
+  resize: vertical;
+}
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+/* red border when the field has an error */
+.field[data-invalid] input,
+.field[data-invalid] select,
+.field[data-invalid] textarea {
+  border-color: #b91c1c;
+}

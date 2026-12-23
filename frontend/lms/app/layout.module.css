@@ -1,0 +1,12 @@
+/* Root layout: full-height page, smoother font rendering. */
+.html {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}

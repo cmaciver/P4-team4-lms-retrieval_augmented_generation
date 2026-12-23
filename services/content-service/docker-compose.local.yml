@@ -1,0 +1,23 @@
+# Local MySQL for content-service only (the team-wide compose lives in infrastructure/docker/).
+# Start: docker compose -f docker-compose.local.yml up -d     Stop: ... down   (add -v to wipe data)
+services:
+  content-db:
+    image: mysql:8.4
+    container_name: content-db
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: content_db
+      MYSQL_USER: content
+      MYSQL_PASSWORD: content          # local-only dev password
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - content-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  content-db-data:

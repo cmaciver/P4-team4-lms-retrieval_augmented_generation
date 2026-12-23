@@ -1,0 +1,70 @@
+.wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: white;
+}
+.table {
+  width: 100%;
+  font-size: 14px;
+}
+.table th {
+  padding: 12px 16px;
+  background: var(--color-surface-muted);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-align: left;
+  text-transform: uppercase;
+}
+.table td {
+  padding: 12px 16px;
+  border-top: 1px solid var(--color-border);
+}
+.name {
+  font-weight: 600;
+}
+.you {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+.muted {
+  color: var(--color-text-muted);
+}
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.select {
+  padding: 4px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+  font-size: 13px;
+}
+.role {
+  display: inline-flex;
+  align-items: center;
+}
+.remove {
+  min-width: 24px;
+  min-height: 24px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.remove:hover:not(:disabled) {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+.remove:disabled {
+  cursor: default;
+  opacity: 0.5;
+}

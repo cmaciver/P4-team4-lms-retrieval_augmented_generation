@@ -1,0 +1,14 @@
+.breadcrumb {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+.breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+.separator {
+  margin: 0 6px;
+}

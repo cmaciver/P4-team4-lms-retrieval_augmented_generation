@@ -1,0 +1,18 @@
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 8px;
+}
+.completeRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--color-success-text);
+}

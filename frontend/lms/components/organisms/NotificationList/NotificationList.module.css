@@ -1,0 +1,131 @@
+.list {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: white;
+}
+.groupHeading {
+  margin: 0;
+  padding: 8px 20px;
+  border-top: 1px solid var(--color-border);
+  background: #f8f9fc;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+section:first-child .groupHeading {
+  border-top: none;
+}
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px 16px 14px;
+  border-top: 1px solid var(--color-border);
+}
+.row:first-child {
+  border-top: none;
+}
+.groupHeading + .rows .row:first-child {
+  border-top: 1px solid var(--color-border);
+}
+.row[data-unread] {
+  background: #f5f8ff;
+}
+.row[data-selected] {
+  background: #eaefff;
+}
+.check {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 32px;
+}
+.check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+.dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 12px;
+  border-radius: 50%;
+  background: transparent;
+}
+.row[data-unread] .dot {
+  background: var(--color-primary);
+}
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.type {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+a.title:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.row[data-unread] .title {
+  font-weight: 700;
+}
+.message {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+.time {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-faint);
+}
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .row {
+    flex-wrap: wrap;
+  }
+  .actions {
+    width: 100%;
+    padding-left: 76px;
+  }
+}

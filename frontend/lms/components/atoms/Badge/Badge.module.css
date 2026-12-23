@@ -1,0 +1,29 @@
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.success {
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
+}
+.info {
+  background: var(--color-info-soft);
+  color: var(--color-info-text);
+}
+.warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning-text);
+}
+.danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+.neutral {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}

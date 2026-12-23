@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CourseRejected",
+  "description": "Topic enrollment.events, key enrollmentId, sent by course-catalog-service",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "CourseRejected"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "enrollmentId",
+        "courseId",
+        "reason"
+      ],
+      "properties": {
+        "sagaId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enrollmentId": {
+          "type": "integer"
+        },
+        "courseId": {
+          "type": "integer"
+        },
+        "reason": {
+          "enum": [
+            null,
+            "COURSE_NOT_FOUND",
+            "COURSE_NOT_PUBLISHED"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.card {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden; /* keeps the rounded corners on the inner rows */
+}

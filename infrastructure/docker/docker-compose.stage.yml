@@ -1,0 +1,121 @@
+x-secret-import: &secret-import "optional:configserver:http://config-server:8888,optional:configtree:/run/secrets/"
+
+services:
+  config-server:
+    environment:
+      SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS: file:/config-repo/stage
+    volumes:
+      - ../../config-repo/stage:/config-repo/stage:ro
+
+  api-gateway:
+    restart: unless-stopped
+    environment:
+      SECURITY_JWT_SECRET: !reset null
+      SPRING_CONFIG_IMPORT: *secret-import
+    secrets:
+      - source: jwt_secret
+        target: security.jwt.secret
+
+  identity-service:
+    restart: unless-stopped
+    environment:
+      JWT_SECRET: !reset null
+      SPRING_CONFIG_IMPORT: *secret-import
+    secrets:
+      - source: jwt_secret
+        target: security.jwt.secret
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 768M }
+
+  course-catalog-service:
+    restart: unless-stopped
+    environment:
+      LMS_JWT_SECRET: !reset null
+      SPRING_CONFIG_IMPORT: *secret-import
+    secrets:
+      - source: jwt_secret
+        target: lms.jwt.secret
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 768M }
+
+  content-service:
+    restart: unless-stopped
+    environment:
+      LMS_JWT_SECRET: !reset null
+      SPRING_CONFIG_IMPORT: *secret-import
+    secrets:
+      - source: jwt_secret
+        target: lms.jwt.secret
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 768M }
+
+  enrollment-assessment-service:
+    restart: unless-stopped
+    environment:
+      LMS_JWT_SECRET: !reset null
+      SPRING_CONFIG_IMPORT: *secret-import
+    secrets:
+      - source: jwt_secret
+        target: lms.jwt.secret
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 768M }
+
+  review-service:
+    restart: unless-stopped
+    environment:
+      LMS_JWT_SECRET: !reset null
+      SPRING_CONFIG_IMPORT: *secret-import
+    secrets:
+      - source: jwt_secret
+        target: lms.jwt.secret
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 768M }
+
+  notification-reporting-service:
+    restart: unless-stopped
+    environment:
+      LMS_JWT_SECRET: !reset null
+      SPRING_CONFIG_IMPORT: *secret-import
+    secrets:
+      - source: jwt_secret
+        target: app.jwt.secret
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 768M }
+
+  lms-mysql:
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: !reset null
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+    secrets:
+      - mysql_root_password
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$(cat /run/secrets/mysql_root_password)\""]
+
+  tls-proxy:
+    image: nginx:1.27-alpine
+    container_name: lms-tls-proxy
+    restart: unless-stopped
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./tls/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./tls/certs:/etc/nginx/certs:ro
+    depends_on:
+      - api-gateway
+      - lms-ui
+    networks:
+      - lms-network
+
+secrets:
+  jwt_secret:
+    file: ./secrets/jwt_secret
+  mysql_root_password:
+    file: ./secrets/mysql_root_password

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ValidateCourse",
+  "description": "Topic enrollment.commands, key enrollmentId, sent by enrollment-assessment-service",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "ValidateCourse"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "enrollmentId",
+        "courseId"
+      ],
+      "properties": {
+        "sagaId": {
+          "type": "string"
+        },
+        "enrollmentId": {
+          "type": "integer"
+        },
+        "courseId": {
+          "type": "integer"
+        },
+        "learnerId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

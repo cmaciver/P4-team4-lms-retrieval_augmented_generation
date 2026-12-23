@@ -1,0 +1,43 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--color-surface-muted);
+  border: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--color-text);
+  transition: transform 0.15s;
+}
+/* rotate the arrow to point right when the module is closed */
+.chevron[data-open="false"] {
+  transform: rotate(-90deg);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.count {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}

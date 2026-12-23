@@ -1,0 +1,122 @@
+# Central observability stack (M3 + M6). Use it together with the application stack, from this folder:
+#   docker compose -f docker-compose.yml -f docker-compose.observability.yml up -d
+
+services:
+  course-catalog-service:
+    environment:
+      MANAGEMENT_OTLP_TRACING_EXPORT_ENABLED: "true"
+      OTLP_TRACES_ENDPOINT: http://tempo:4318/v1/traces
+  review-service:
+    environment:
+      MANAGEMENT_OTLP_TRACING_EXPORT_ENABLED: "true"
+      OTLP_TRACES_ENDPOINT: http://tempo:4318/v1/traces
+  notification-reporting-service:
+    environment:
+      MANAGEMENT_OTLP_TRACING_EXPORT_ENABLED: "true"
+      OTLP_TRACES_ENDPOINT: http://tempo:4318/v1/traces
+  api-gateway:
+    environment:
+      MANAGEMENT_OTLP_TRACING_EXPORT_ENABLED: "true"
+      OTLP_TRACES_ENDPOINT: http://tempo:4318/v1/traces
+  identity-service:
+    environment:
+      MANAGEMENT_OTLP_TRACING_EXPORT_ENABLED: "true"
+      OTLP_TRACES_ENDPOINT: http://tempo:4318/v1/traces
+  content-service:
+    environment:
+      MANAGEMENT_OTLP_TRACING_EXPORT_ENABLED: "true"
+      OTLP_TRACES_ENDPOINT: http://tempo:4318/v1/traces
+  enrollment-assessment-service:
+    environment:
+      MANAGEMENT_OTLP_TRACING_EXPORT_ENABLED: "true"
+      OTLP_TRACES_ENDPOINT: http://tempo:4318/v1/traces
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    container_name: prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.enable-lifecycle
+    volumes:
+      - ../../observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../../observability/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # lets Prometheus scrape services running on your host (IDE)
+    networks: [lms-net, lms-network]   # lms-network is where the services run
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:3.3.2
+    container_name: loki
+    command: -config.file=/etc/loki/loki-config.yml
+    volumes:
+      - ../../observability/loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki-data:/loki
+    ports:
+      - "3100:3100"
+    networks: [lms-net]
+    restart: unless-stopped
+
+  tempo:
+    image: grafana/tempo:2.6.1
+    container_name: tempo
+    command: -config.file=/etc/tempo.yml
+    volumes:
+      - ../../observability/tempo/tempo.yml:/etc/tempo.yml:ro
+      - tempo-data:/var/tempo
+    ports:
+      - "3200:3200"   # Tempo HTTP API (Grafana queries this)
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP  <-- Spring services send traces here
+    networks: [lms-net, lms-network]   # lms-network is where the services run
+    restart: unless-stopped
+
+  alloy:
+    image: grafana/alloy:v1.5.1
+    container_name: alloy
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    volumes:
+      - ../../observability/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - alloy-data:/var/lib/alloy/data
+    ports:
+      - "12345:12345"   # Alloy UI (debugging)
+    depends_on: [loki]
+    networks: [lms-net]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ../../observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3001:3000"   # 3001 on host so it doesn't clash with the React dev server on 3000
+    depends_on: [prometheus, loki, tempo]
+    networks: [lms-net]
+    restart: unless-stopped
+
+networks:
+  lms-net:
+    name: lms-net      # fixed name so the app's compose file can join it as an external network
+
+volumes:
+  prometheus-data:
+  loki-data:
+  tempo-data:
+  alloy-data:
+  grafana-data:

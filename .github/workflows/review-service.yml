@@ -1,0 +1,21 @@
+name: review-service
+
+on:
+  pull_request:
+    paths: ["services/review-service/**", "contracts/**", ".github/workflows/review-service.yml", ".github/workflows/backend-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["services/review-service/**", "contracts/**", ".github/workflows/review-service.yml", ".github/workflows/backend-ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-service-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: ./.github/workflows/backend-ci.yml
+    with:
+      service: review-service

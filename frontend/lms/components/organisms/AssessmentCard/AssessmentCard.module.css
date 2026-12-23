@@ -1,0 +1,78 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: white;
+}
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.module {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-assess);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.title {
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.description {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.facts dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+.facts dd {
+  font-size: 20px;
+  font-weight: 700;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.history {
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+.table {
+  width: 100%;
+  font-size: 14px;
+}
+.table th {
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-align: left;
+  text-transform: uppercase;
+}
+.table td {
+  padding: 10px 6px;
+  border-top: 1px solid var(--color-border);
+}
+.table a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.muted {
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,31 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.demo {
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+.demoTitle {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.demoButtons {
+  display: flex;
+  gap: 8px;
+}
+.demoButton {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.demoButton:hover {
+  background: var(--color-active-soft);
+}

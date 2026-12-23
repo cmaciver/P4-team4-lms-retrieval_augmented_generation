@@ -1,0 +1,47 @@
+/*
+ * DESIGN TOKENS: the one global place for shared colors.
+ * Any component's .module.css can use them, e.g. color: var(--color-primary);
+ * Change a value here and it updates everywhere.
+ * (The older palette in styles/_lms.css — --white, --grey-*, --blue-* — still works too.)
+ */
+:root {
+  /* app shell (homepage, inbox, course enroll) */
+  --background: #f7f8fc;
+  --foreground: #171827;
+  --blue: #566cc8;
+  --muted: #74798a;
+  --line: #e5e7ef;
+
+  /* course content pages (picked from CourseMock.png) */
+  --color-nav: #1f3a5f;
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-success: #1a7f37;
+  --color-success-soft: #dcfce7;
+  --color-success-text: #166534;
+  --color-info-soft: #dbeafe;
+  --color-info-text: #1e40af;
+  --color-icon: #4338ca;
+  --color-icon-soft: #eef0fb;
+  --color-assess: #c2410c;
+  --color-assess-soft: #fdebd8;
+  --color-active-soft: #e0e7ff;
+  --color-active-text: #1e3a8a;
+  --color-text: #111827;
+  --color-text-muted: #4b5563;
+  --color-text-faint: #9ca3af;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  --color-surface-muted: #f8f9fc;
+  --color-page: #f3f5f9;
+  --color-warning-soft: #fef3c7;
+  --color-warning-text: #92400e;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-danger-text: #991b1b;
+  --color-star: #f59e0b;
+
+  /* shared shadows */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}

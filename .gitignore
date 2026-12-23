@@ -1,3 +1,43 @@
+## P3 & Java
+
+target/
+**/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+# https://maven.apache.org/tools/wrapper/#Usage_with_or_without_Binary_JAR
+.mvn/wrapper/maven-wrapper.jar
+
+# Eclipse m2e generated files
+# Eclipse Core
+.project
+# JDT-specific (Eclipse Java Development Tools)
+.classpath
+
+.env
+.env.*
+!.env.example
+# IntelliJ
+
+**/.idea
+infrastructure/docker/.env
+/config-repo
+
+
+**/.ideaservices/notification-reporting-service/.env
+infrastructure/docker/secrets/
+infrastructure/docker/tls/certs/
+
+
+
+
+## PYTHON
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

@@ -23,7 +23,7 @@ Swagger UI: `http://localhost:8081/swagger-ui.html`.
 
 ## Tokens
 
-HS256, signed with `JWT_SECRET`, which every service shares. Claims: `sub` (user UUID), `iss` (`p2-lms`), `email`, `name`, `roles`.
+HS256, signed with `JWT_SECRET`, which every service shares. Claims: `sub` (user UUID), `iss` (`p3-lms`), `aud` (`p4-rag-api`), `email`, `name`, `roles`.
 Refresh tokens are random strings. Only their SHA-256 hash is stored.
 
 ## Events

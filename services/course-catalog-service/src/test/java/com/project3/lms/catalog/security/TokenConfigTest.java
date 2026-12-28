@@ -48,7 +48,7 @@ class TokenConfigTest {
         });
         identity.start();
         String uri = "http://localhost:" + identity.getAddress().getPort() + "/.well-known/jwks.json";
-        decoder = new TokenConfig().jwtDecoder(TestTokens.SECRET, "p2-lms", uri);
+        decoder = new TokenConfig().jwtDecoder(TestTokens.SECRET, "p3-lms", uri);
     }
 
     @AfterEach
@@ -58,7 +58,7 @@ class TokenConfigTest {
 
     @Test
     void aSecretShorterThan32CharactersIsRefusedAtStartup() {
-        assertThatThrownBy(() -> new TokenConfig().jwtDecoder("too-short", "p2-lms", ""))
+        assertThatThrownBy(() -> new TokenConfig().jwtDecoder("too-short", "p3-lms", ""))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("32 characters");
     }
@@ -124,7 +124,7 @@ class TokenConfigTest {
     }
 
     private static JwtDecoder withoutIdentityKeys() {
-        return new TokenConfig().jwtDecoder(TestTokens.SECRET, "p2-lms", "");
+        return new TokenConfig().jwtDecoder(TestTokens.SECRET, "p3-lms", "");
     }
 
     private static JWTClaimsSet.Builder claims() {

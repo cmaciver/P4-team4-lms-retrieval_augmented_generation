@@ -99,7 +99,7 @@ app:
 lms:
   jwt:
     secret: ${LMS_JWT_SECRET:${JWT_SECRET}}
-    issuer: ${LMS_JWT_ISSUER:p2-lms}
+    issuer: ${LMS_JWT_ISSUER:p3-lms}
     # identity service keys when it exists
     jwk-set-uri: ${JWKS_URI:}
 

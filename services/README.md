@@ -101,11 +101,11 @@ What we need from M4: `EnrollmentConfirmed`, `EnrollmentCompleted` and `Enrollme
 `enrollment.events` with `{enrollmentId, learnerId, courseId}`, and `ValidateCourse` on `enrollment.commands` with
 `{sagaId, enrollmentId, courseId}`.
 
-From M1: tokens signed with the shared `LMS_JWT_SECRET`, like P2's `JwtTokenProvider`, issuer `p2-lms`, claims
+From M1: tokens signed with the shared `LMS_JWT_SECRET`, like P2's `JwtTokenProvider`, issuer `p3-lms`, claims
 `sub` (the user's UUID), `email`, `roles`, and optionally `name`. A token whose `sub` is not a UUID gets 401.
 Tokens from `identity-service` work as they are: it signs with the same shared secret (`JWT_SECRET` is read too)
 using HS256, HS384 or HS512, and leaves out `iss`.
-A token that does carry an issuer must say `p2-lms`. If identity ever publishes keys instead, set `JWKS_URI` (the
+A token that does carry an issuer must say `p3-lms`. If identity ever publishes keys instead, set `JWKS_URI` (the
 same setting content-service uses) and RS256 or ES256 tokens work as well.
 
 ## Rules
@@ -145,7 +145,7 @@ and moderation are written to the `AUDIT` log.
 | Variable | Default |
 |---|---|
 | `LMS_JWT_SECRET` (or `JWT_SECRET`) | required; must match identity-service; the `local` profile has a dev secret |
-| `LMS_JWT_ISSUER` | `p2-lms` |
+| `LMS_JWT_ISSUER` | `p3-lms` |
 | `JWKS_URI` | unset; set it to also accept identity service tokens |
 | `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` (or `DB_URL`, `DB_USERNAME` or `DB_USER`, `DB_PASSWORD`) | the MySQL in `dev/compose.yml` |
 | `KAFKA_BOOTSTRAP_SERVERS` (or `KAFKA_BOOTSTRAP`) | `localhost:9092` |

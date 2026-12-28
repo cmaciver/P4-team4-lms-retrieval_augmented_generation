@@ -71,7 +71,7 @@ management:
 app:
   jwt:
     secret: ${LMS_JWT_SECRET:}
-    issuer: ${LMS_JWT_ISSUER:p2-lms}
+    issuer: ${LMS_JWT_ISSUER:p3-lms}
   kafka:
     listeners-enabled: ${KAFKA_LISTENERS_ENABLED:true}
     topics:

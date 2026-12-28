@@ -55,7 +55,7 @@ Additional fields for registration: `fullName`, `status`, `roles`.
 - Publish an event when account status changes.
 - Publish `UserRolesChanged` whenever user roles change.
 - Ensure `userId` matches the JWT `sub` value.
-- Tokens are HS256, signed with the shared `JWT_SECRET`, issuer `p2-lms`, with a `roles` claim.
+- Tokens are HS256, signed with the shared `JWT_SECRET`, issuer `p3-lms`, with a `roles` claim.
 
 `UserRolesChanged` is important because the notification service uses its local user projection for administrator notifications and reporting.
 

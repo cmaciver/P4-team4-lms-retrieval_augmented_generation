@@ -35,7 +35,7 @@ final class TestTokens {
     private static JWTClaimsSet.Builder claims(String subject, String... roles) {
         return new JWTClaimsSet.Builder()
                 .subject(subject)
-                .issuer("p2-lms")
+                .issuer("p3-lms")
                 .claim("roles", List.of(roles))
                 .issueTime(new Date())
                 .expirationTime(Date.from(Instant.now().plusSeconds(900)));

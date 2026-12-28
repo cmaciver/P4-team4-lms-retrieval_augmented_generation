@@ -21,6 +21,7 @@ class JwtServiceTest {
         ReflectionTestUtils.setField(jwtService, "secret",
                 "test-secret-test-secret-test-secret-test-secret-123456");
         ReflectionTestUtils.setField(jwtService, "expirationMs", 3600_000L);
+        ReflectionTestUtils.setField(jwtService, "audience", "p4-rag-api");
 
         UUID userId = UUID.randomUUID();
         user = User.builder()
@@ -42,6 +43,13 @@ class JwtServiceTest {
         assertThat(claims.get("email", String.class)).isEqualTo("alice@example.com");
         assertThat(claims.get("name", String.class)).isEqualTo("Alice");
         assertThat(claims.get("roles", java.util.List.class)).containsExactly("LEARNER");
+    }
+
+    @Test
+    void generateToken_shouldNameTheRagApiAsAudience() {
+        Claims claims = jwtService.parseToken(jwtService.generateToken(user));
+
+        assertThat(claims.getAudience()).containsExactly("p4-rag-api");
     }
 
     @Test

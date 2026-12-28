@@ -18,7 +18,7 @@ encode() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
 
 now=$(date +%s)
 header=$(printf '{"alg":"HS256","typ":"JWT"}' | encode)
-claims=$(printf '{"iss":"p2-lms","sub":"%s","name":"%s","email":"user%s@lms.test","roles":["%s"],"iat":%d,"exp":%d}' \
+claims=$(printf '{"iss":"p2-lms","aud":["p4-rag-api"],"sub":"%s","name":"%s","email":"user%s@lms.test","roles":["%s"],"iat":%d,"exp":%d}' \
   "$id" "$name" "$raw" "$role" "$now" "$((now + 28800))" | encode)
 signature=$(printf '%s.%s' "$header" "$claims" | openssl dgst -sha256 -hmac "$secret" -binary | encode)
 printf '%s.%s.%s\n' "$header" "$claims" "$signature"

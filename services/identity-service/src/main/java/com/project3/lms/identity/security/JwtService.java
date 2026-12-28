@@ -25,6 +25,10 @@ public class JwtService {
     @Value("${security.jwt.issuer:p2-lms}")
     private String issuer;
 
+    // the P4 RAG API only accepts tokens meant for it
+    @Value("${security.jwt.audience:p4-rag-api}")
+    private String audience;
+
     private SecretKey key() {
         return Keys.hmacShaKeyFor(secret.getBytes());
     }
@@ -33,6 +37,7 @@ public class JwtService {
         Instant now = Instant.now();
         return Jwts.builder()
                 .issuer(issuer)
+                .audience().add(audience).and()
                 .subject(user.getId().toString())
                 .claim("email", user.getEmail())
                 .claim("name", user.getFullName())

@@ -69,6 +69,7 @@ python-dotenv
 ### .env.example
 ```text
 DB_PASSWORD=change-me
+DB_PORT=5432
 DATABASE_URL=postgresql+psycopg://p4app:change-me@localhost:5432/p4rag
 ```
 
@@ -90,7 +91,7 @@ services:
       POSTGRES_DB: p4rag
       POSTGRES_USER: p4app
       POSTGRES_PASSWORD: ${DB_PASSWORD}
-    ports: ["5432:5432"]
+    ports: ["${DB_PORT:-5432}:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U p4app -d p4rag"]
@@ -275,7 +276,7 @@ config.set_main_option("sqlalchemy.url", os.environ["DATABASE_URL"].replace("%",
    ```
    Expect 9 tables: the 8 above plus `alembic_version`.
 
-If port 5432 is in use, change the compose port to `"5433:5432"` and use 5433 in `DATABASE_URL`.
+If port 5432 is in use, set `DB_PORT=5433` in `.env` and use 5433 in `DATABASE_URL` too.
 `alembic downgrade base` drops all the tables and their data. Local use only.
 
 ## Search query (task RET-4)

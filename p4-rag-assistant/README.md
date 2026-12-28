@@ -27,6 +27,17 @@ cp .env.example .env
 Set `JWT_SECRET` in `.env` to the same value as `JWT_SECRET` in `infrastructure/docker/.env`. The app won't
 start without it.
 
+Set `DB_PASSWORD` in `.env`, and use the same password in `DATABASE_URL`.
+
+## Database
+
+```
+docker compose up -d
+python -m alembic upgrade head
+```
+
+`python -m alembic downgrade base` drops every table and its data. Local use only.
+
 ## Run
 
 ```

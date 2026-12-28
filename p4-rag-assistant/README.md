@@ -47,5 +47,5 @@ python -m pytest
 
 ## Shared contracts
 
-`app/contracts.py` holds the types, protocols and fakes that the modules share. Write your module against
-the protocols, and use the fakes for the parts that aren't built yet. Tell the team before changing a protocol.
+`app/contracts.py` holds the types that the modules pass to each other, plus `FakeEmbedder` and `FakeLlm` for
+tests. `CLAUDE.md` has the agreed version. Tell the team before changing one.

@@ -1,9 +1,8 @@
 import pytest
 from pydantic import ValidationError
 
-from app.contracts import Visibility
 from app.schemas.ask import AskRequest
-from app.schemas.documents import DocumentUploadMetadata, ReindexRequest
+from app.schemas.documents import DocumentUploadMetadata, ReindexRequest, Visibility
 
 
 @pytest.mark.parametrize("question", ["", "   hi   ", "x" * 4001])
@@ -29,7 +28,7 @@ def test_upload_reads_form_values() -> None:
         {
             "source_type": "course_material",
             "course_id": "12",
-            "visibility": "course",
+            "visibility": "COURSE",
             "source_version": "1",
         }
     )
@@ -39,12 +38,22 @@ def test_upload_reads_form_values() -> None:
     assert metadata.source_version == 1
 
 
+@pytest.mark.parametrize("visibility", ["ALL", "TRAINER"])
+def test_upload_needs_a_course_only_for_course_visibility(visibility: str) -> None:
+    metadata = DocumentUploadMetadata.model_validate(
+        {"source_type": "policy", "visibility": visibility}
+    )
+
+    assert metadata.course_id is None
+
+
 @pytest.mark.parametrize(
     "fields",
     [
-        {"source_type": "course_material", "visibility": "course"},
-        {"source_type": "learner_guidance", "visibility": "learner-private"},
-        {"source_type": "unknown", "visibility": "course"},
+        {"source_type": "course_material", "visibility": "COURSE"},
+        {"source_type": "policy", "visibility": "learner-private"},
+        {"source_type": "", "visibility": "ALL"},
+        {"source_type": "x" * 51, "visibility": "ALL"},
     ],
 )
 def test_upload_rejects_bad_scope(fields: dict[str, str]) -> None:
@@ -52,7 +61,12 @@ def test_upload_rejects_bad_scope(fields: dict[str, str]) -> None:
         DocumentUploadMetadata.model_validate(fields)
 
 
-@pytest.mark.parametrize("document_ids", [[], [""]])
+def test_ask_rejects_a_session_id_that_is_not_a_uuid() -> None:
+    with pytest.raises(ValidationError):
+        AskRequest.model_validate({"question": "What is Java?", "session_id": "session-123"})
+
+
+@pytest.mark.parametrize("document_ids", [[], [""], ["doc-123"]])
 def test_reindex_needs_document_ids(document_ids: list[str]) -> None:
     with pytest.raises(ValidationError):
-        ReindexRequest(document_ids=document_ids)
+        ReindexRequest.model_validate({"document_ids": document_ids})

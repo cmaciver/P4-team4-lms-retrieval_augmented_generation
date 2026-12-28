@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     llm_model: str | None = None
     embedding_model: str | None = None
 
-    # P3 is one organisation, so every user and document gets this tenant
+    # P3 is one organisation, so every document and access scope gets this tenant
     tenant_id: str = "lms"
 
     p3_base_url: str | None = None

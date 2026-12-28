@@ -8,7 +8,7 @@ import pytest
 from fastapi import Depends
 from fastapi.testclient import TestClient
 
-from app.contracts import Principal, Role
+from app.contracts import Principal
 from app.core.config import Settings
 from app.core.security import CurrentPrincipal, require_role
 from app.main import create_app
@@ -27,19 +27,18 @@ def client() -> TestClient:
     async def me(principal: CurrentPrincipal) -> dict[str, Any]:
         return {
             "user_id": principal.user_id,
-            "tenant_id": principal.tenant_id,
             "roles": sorted(principal.roles),
         }
 
     @app.get("/admin")
-    async def admin(principal: Annotated[Principal, Depends(require_role(Role.ADMIN))]) -> str:
-        return principal.user_id
+    async def admin(principal: Annotated[Principal, Depends(require_role("ADMIN"))]) -> str:
+        return str(principal.user_id)
 
     @app.get("/staff")
     async def staff(
-        principal: Annotated[Principal, Depends(require_role(Role.TRAINER, Role.ADMIN))],
+        principal: Annotated[Principal, Depends(require_role("TRAINER", "ADMIN"))],
     ) -> str:
-        return principal.user_id
+        return str(principal.user_id)
 
     return TestClient(app)
 
@@ -84,7 +83,7 @@ def test_p3_token_is_accepted(client: TestClient) -> None:
     response = client.get("/me", headers=bearer(sign()))
 
     assert response.status_code == 200
-    assert response.json() == {"user_id": USER_ID, "tenant_id": "lms", "roles": ["LEARNER"]}
+    assert response.json() == {"user_id": USER_ID, "roles": ["LEARNER"]}
 
 
 HOUR_AGO = datetime.now(UTC) - timedelta(hours=1)
@@ -105,6 +104,7 @@ HOUR_AGO = datetime.now(UTC) - timedelta(hours=1)
         pytest.param(bearer(sign(aud=None)), id="no-audience"),
         pytest.param(bearer(sign(sub=None)), id="no-user"),
         pytest.param(bearer(sign(sub=" ")), id="blank-user"),
+        pytest.param(bearer(sign(sub="42")), id="user-not-a-uuid"),
         pytest.param(bearer(unsigned("none")), id="alg-none"),
         pytest.param(bearer(unsigned("None")), id="alg-None"),
         pytest.param(bearer(unsigned("HS256")), id="empty-signature"),
@@ -116,7 +116,10 @@ def test_bad_token_gets_401(client: TestClient, headers: dict[str, str]) -> None
     response = client.get("/me", headers=headers)
 
     assert response.status_code == 401
-    assert response.json() == {"detail": "Authentication required"}
+    # the same answer every time, so callers can't learn why a token failed
+    body = response.json()
+    assert body.pop("requestId")
+    assert body == {"message": "Log in to continue", "fieldErrors": [], "code": "UNAUTHENTICATED"}
     assert response.headers["WWW-Authenticate"] == "Bearer"
 
 

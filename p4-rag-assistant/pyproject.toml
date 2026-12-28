@@ -12,6 +12,10 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF"]
 
+[tool.ruff.format]
+# keeps the aligned comments in CLAUDE.md
+exclude = ["*.md"]
+
 [tool.mypy]
 files = ["app", "tests"]
 python_version = "3.12"

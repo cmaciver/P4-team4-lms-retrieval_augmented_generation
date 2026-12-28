@@ -1,12 +1,30 @@
 """Request and response bodies for /api/v1/documents and /api/v1/reindex."""
 
-from typing import Annotated, Self
+from enum import StrEnum
+from typing import Self
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from app.contracts import DocumentStatus, SourceType, Visibility
 
-DocumentId = Annotated[str, Field(min_length=1)]
+# These two match the checks in docs/DATABASE.md
+class Visibility(StrEnum):
+    # any logged-in user
+    ALL = "ALL"
+    COURSE = "COURSE"
+    TRAINER = "TRAINER"
+
+
+class DocumentStatus(StrEnum):
+    RECEIVED = "RECEIVED"
+    VALIDATING = "VALIDATING"
+    REJECTED = "REJECTED"
+    QUEUED = "QUEUED"
+    PROCESSING = "PROCESSING"
+    INDEXED = "INDEXED"
+    FAILED = "FAILED"
+    REINDEX_QUEUED = "REINDEX_QUEUED"
+    DELETED = "DELETED"
 
 
 class DocumentUploadMetadata(BaseModel):
@@ -14,29 +32,27 @@ class DocumentUploadMetadata(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    source_type: SourceType
+    # for example course_material or policy
+    source_type: str = Field(min_length=1, max_length=50)
     visibility: Visibility
     course_id: int | None = Field(default=None, ge=1)
     source_version: int = Field(default=1, ge=1)
 
     @model_validator(mode="after")
-    def check_scope(self) -> Self:
-        if self.visibility is Visibility.LEARNER_PRIVATE:
-            raise ValueError("learner-private documents can't be uploaded in this release")
-        # without a course the document would be visible across the whole tenant
-        if self.source_type is SourceType.COURSE_MATERIAL and self.course_id is None:
-            raise ValueError("course_id is required for course_material")
+    def check_course(self) -> Self:
+        if self.visibility is Visibility.COURSE and self.course_id is None:
+            raise ValueError("course_id is required when visibility is COURSE")
         return self
 
 
 class DocumentAcceptedResponse(BaseModel):
-    document_id: str
+    document_id: UUID
     status: DocumentStatus
     status_url: str
 
 
 class DocumentStatusResponse(BaseModel):
-    document_id: str
+    document_id: UUID
     status: DocumentStatus
     version: int
     chunk_count: int
@@ -46,7 +62,7 @@ class DocumentStatusResponse(BaseModel):
 class ReindexRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    document_ids: list[DocumentId] = Field(min_length=1, max_length=100)
+    document_ids: list[UUID] = Field(min_length=1, max_length=100)
 
 
 class ReindexResponse(BaseModel):

@@ -22,7 +22,7 @@ public class JwtService {
     private long expirationMs;
 
     // notification-reporting-service requires an issuer; the others check it when present
-    @Value("${security.jwt.issuer:p2-lms}")
+    @Value("${security.jwt.issuer:p3-lms}")
     private String issuer;
 
     // the P4 RAG API only accepts tokens meant for it

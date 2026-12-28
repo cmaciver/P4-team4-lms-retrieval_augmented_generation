@@ -100,7 +100,7 @@ eureka:
 lms:
   jwt:
     secret: ${LMS_JWT_SECRET:${JWT_SECRET}}   # same secret as identity-service; 32+ characters; never commit it
-    issuer: ${LMS_JWT_ISSUER:p2-lms}           # checked only when a token has an issuer
+    issuer: ${LMS_JWT_ISSUER:p3-lms}           # checked only when a token has an issuer
     jwk-set-uri: ${JWKS_URI:}                  # identity-service public keys, if it switches to RS256
 
 app:

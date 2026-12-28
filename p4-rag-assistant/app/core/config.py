@@ -17,6 +17,8 @@ class Settings(BaseSettings):
         env_ignore_empty=True,
         # other modules may keep their own lines in .env
         extra="ignore",
+        # a failed start must not print passwords from the environment
+        hide_input_in_errors=True,
     )
 
     app_env: Literal["local", "dev", "qa", "staging", "production"] = "local"
@@ -34,7 +36,12 @@ class Settings(BaseSettings):
     tenant_id: str = "lms"
 
     p3_base_url: str | None = None
+    # the name P3 puts in its tokens
+    p3_issuer: str = "p3-lms"
     p3_audience: str = "p4-rag-api"
+
+    # the secret P3 signs its tokens with, at least 32 bytes for HS256
+    jwt_secret: SecretStr = Field(min_length=32)
 
     top_k: int = Field(default=5, ge=1, le=50)
     chunk_size: int = Field(default=900, ge=1)

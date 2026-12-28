@@ -17,7 +17,7 @@ public class JwtDecoderConfig {
     @Bean
     public JwtDecoder jwtDecoder(
             @Value("${app.jwt.secret}") String secret,
-            @Value("${app.jwt.issuer:p2-lms}") String issuer) {
+            @Value("${app.jwt.issuer:p3-lms}") String issuer) {
         if (secret == null || secret.isBlank()) {
             throw new IllegalStateException("LMS_JWT_SECRET must be set (minimum 32 bytes for HS256)");
         }

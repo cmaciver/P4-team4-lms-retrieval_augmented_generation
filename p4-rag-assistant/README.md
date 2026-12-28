@@ -24,6 +24,9 @@ python -m pip install -r requirements.txt
 cp .env.example .env
 ```
 
+Set `JWT_SECRET` in `.env` to the same value as `JWT_SECRET` in `infrastructure/docker/.env`. The app won't
+start without it.
+
 ## Run
 
 ```

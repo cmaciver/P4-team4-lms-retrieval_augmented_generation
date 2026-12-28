@@ -39,7 +39,7 @@ Docker must be running (Testcontainers starts MySQL and Kafka). Report: `target/
 | `KAFKA_ENABLED` | `false` | Turn Kafka on: listeners, topic creation, outbox relay (`KAFKA_LISTENERS_ENABLED` still works) |
 | `SAGA_INITIALIZE_PROGRESS_ENABLED` | `false` | Optional saga step: listen on `progress.commands` (still to decide with M4) |
 | `LMS_JWT_SECRET` (or `JWT_SECRET`) | none (required; `local` profile has a dev value) | Shared secret for login tokens, same as identity-service and the other services (min 32 chars) |
-| `LMS_JWT_ISSUER` | `p2-lms` | Expected token issuer (only checked when a token has one) |
+| `LMS_JWT_ISSUER` | `p3-lms` | Expected token issuer (only checked when a token has one) |
 | `JWKS_URI` | empty | identity-service public keys, if it signs with RS256/ES256 |
 
 ## For other services

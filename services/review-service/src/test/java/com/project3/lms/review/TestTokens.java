@@ -59,7 +59,7 @@ public final class TestTokens {
     public static String numericSubject(long userId) {
         return sign(SECRET, new JWTClaimsSet.Builder()
                 .subject(String.valueOf(userId))
-                .issuer("p2-lms")
+                .issuer("p3-lms")
                 .claim("roles", List.of("TRAINER"))
                 .expirationTime(Date.from(Instant.now().plusSeconds(900))));
     }
@@ -67,7 +67,7 @@ public final class TestTokens {
     private static JWTClaimsSet.Builder claims(long userId, String role) {
         return new JWTClaimsSet.Builder()
                 .subject(id(userId).toString())
-                .issuer("p2-lms")
+                .issuer("p3-lms")
                 .claim("email", "user" + userId + "@lms.test")
                 .claim("roles", List.of(role))
                 .issueTime(new Date())

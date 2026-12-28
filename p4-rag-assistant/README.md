@@ -54,7 +54,11 @@ python -m ruff check .
 python -m ruff format --check .
 python -m mypy
 python -m pytest
+python -m alembic check
 ```
+
+Start the database before running pytest. The tests make their own database, `p4rag_test`, on the same server and
+rebuild it on every run. They never touch the data in `p4rag`. `alembic check` compares `app/models.py` with the tables.
 
 ## Shared contracts
 

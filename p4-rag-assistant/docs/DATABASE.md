@@ -281,6 +281,8 @@ If port 5432 is in use, set `DB_PORT=5433` in `.env` and use 5433 in `DATABASE_U
 
 ## Search query (task RET-4)
 The role and course list come from the checked token and P3. Only `course_id` comes from the request, and it can only narrow the results.
+`taught_course_ids` is separate because P3 lets one person be a trainer and a learner. Trainer-only documents of a course
+they only take must stay hidden.
 ```sql
 SELECT c.id, c.content, c.page, c.section, d.source_name,
        e.embedding <=> CAST(:query_vector AS vector) AS distance
@@ -298,7 +300,7 @@ WHERE d.deleted_at IS NULL
        OR d.visibility = 'ALL'
        OR (d.visibility = 'COURSE' AND d.course_id = ANY(CAST(:allowed_course_ids AS bigint[])))
        OR (d.visibility = 'TRAINER' AND :is_trainer
-           AND (d.course_id IS NULL OR d.course_id = ANY(CAST(:allowed_course_ids AS bigint[])))) )
+           AND (d.course_id IS NULL OR d.course_id = ANY(CAST(:taught_course_ids AS bigint[])))) )
 ORDER BY distance, c.id
 LIMIT :top_k;
 ```

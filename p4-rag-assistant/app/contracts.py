@@ -29,7 +29,10 @@ class AccessScope:
     tenant_id: str
     is_admin: bool
     is_trainer: bool
+    # every course they take or teach
     course_ids: frozenset[int]
+    # only the ones they teach, for trainer-only documents
+    taught_course_ids: frozenset[int]
 
 
 @dataclass(frozen=True)

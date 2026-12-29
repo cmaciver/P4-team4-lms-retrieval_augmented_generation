@@ -11,6 +11,9 @@ langchain-text-splitters>=1.1,<2
 # LLM integration
 langchain-openai>=1,<2
 
+# Embeddings
+openai>=1.50,<3
+
 # Database
 alembic
 sqlalchemy>=2

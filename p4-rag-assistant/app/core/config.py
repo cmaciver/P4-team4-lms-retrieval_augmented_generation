@@ -41,7 +41,15 @@ class Settings(BaseSettings):
     )
 
     # Embedding configuration
+    embedding_base_url: str | None = None
+    embedding_api_key: SecretStr | None = None
     embedding_model: str | None = None
+    # change this when the provider updates the model behind the same name
+    embedding_model_version: str = "1"
+    embedding_timeout_seconds: float = Field(default=10.0, gt=0)
+    embedding_batch_size: int = Field(default=64, ge=1, le=2048)
+    # retries while indexing; questions are never retried
+    embedding_max_retries: int = Field(default=3, ge=0)
 
     # P3 integration
     tenant_id: str = "lms"

@@ -68,7 +68,8 @@ class AccessScope:          # what they may see
     tenant_id: str
     is_admin: bool
     is_trainer: bool
-    course_ids: frozenset[int]
+    course_ids: frozenset[int]          # every course they take or teach
+    taught_course_ids: frozenset[int]   # only the ones they teach, for trainer-only documents
 
 @dataclass(frozen=True)
 class TextBlock:            # extraction -> chunking

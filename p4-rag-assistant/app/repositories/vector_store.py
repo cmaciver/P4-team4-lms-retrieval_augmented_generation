@@ -1,4 +1,4 @@
-"""Saves chunks with their vectors, and makes a finished version live.
+"""Saves chunks with their vectors, makes a finished version live, and searches.
 
 Nothing here commits. The caller does, so that saving and going live succeed or fail together.
 """
@@ -6,13 +6,37 @@ Nothing here commits. The caller does, so that saving and going live succeed or 
 from collections.abc import Sequence
 from uuid import UUID
 
-from sqlalchemy import delete, func, insert, select
+from pgvector.sqlalchemy import VECTOR
+from sqlalchemy import bindparam, delete, func, insert, select, text
 from sqlalchemy.orm import Session
 
-from app.contracts import Chunk
+from app.contracts import AccessScope, Chunk, RetrievedChunk
 from app.core.errors import NotFoundError
 from app.models import ChunkEmbedding, ChunkRow, Document, DocumentVersion
 from app.schemas.documents import DocumentStatus
+
+# From docs/DATABASE.md, so change both together. The access rules must stay inside this query.
+SEARCH = text("""
+SELECT c.id, c.content, c.page, c.section, d.source_name,
+       e.embedding <=> CAST(:query_vector AS vector) AS distance
+FROM documents d
+JOIN chunks c           ON c.version_id = d.active_version_id
+JOIN chunk_embeddings e ON e.chunk_id = c.id
+WHERE d.deleted_at IS NULL
+  AND d.tenant_id = :tenant_id
+  AND e.model = :model
+  AND e.model_version = :model_version
+  AND (   CAST(:course_id AS bigint) IS NULL
+       OR d.course_id IS NULL
+       OR d.course_id = CAST(:course_id AS bigint))
+  AND (   :is_admin
+       OR d.visibility = 'ALL'
+       OR (d.visibility = 'COURSE' AND d.course_id = ANY(CAST(:allowed_course_ids AS bigint[])))
+       OR (d.visibility = 'TRAINER' AND :is_trainer
+           AND (d.course_id IS NULL OR d.course_id = ANY(CAST(:taught_course_ids AS bigint[])))) )
+ORDER BY distance, c.id
+LIMIT :top_k
+""").bindparams(bindparam("query_vector", type_=VECTOR()))
 
 
 class VersionNotReadyError(Exception):
@@ -106,6 +130,49 @@ def activate_version(session: Session, document_id: UUID, version_id: UUID) -> N
     document.active_version_id = version_id
     version.status = DocumentStatus.INDEXED
     session.flush()
+
+
+def search(
+    session: Session,
+    query_vector: Sequence[float],
+    scope: AccessScope,
+    top_k: int,
+    model: str,
+    model_version: str,
+    course_id: int | None = None,
+) -> list[RetrievedChunk]:
+    """The closest chunks this person may see, best first. Weak matches are included.
+
+    `course_id` only narrows the results. Documents that belong to no course still count.
+    """
+    if top_k < 1:
+        raise ValueError(f"top_k must be at least 1, got {top_k}")
+    rows = session.execute(
+        SEARCH,
+        {
+            "query_vector": list(query_vector),
+            "tenant_id": scope.tenant_id,
+            "model": model,
+            "model_version": model_version,
+            "course_id": course_id,
+            "is_admin": scope.is_admin,
+            "is_trainer": scope.is_trainer,
+            "allowed_course_ids": sorted(scope.course_ids),
+            "taught_course_ids": sorted(scope.taught_course_ids),
+            "top_k": top_k,
+        },
+    )
+    return [
+        RetrievedChunk(
+            chunk_id=row.id,
+            content=row.content,
+            source_name=row.source_name,
+            page=row.page,
+            section=row.section,
+            distance=row.distance,
+        )
+        for row in rows
+    ]
 
 
 def _check_complete(session: Session, version_id: UUID) -> None:

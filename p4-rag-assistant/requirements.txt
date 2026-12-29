@@ -8,6 +8,9 @@ pyjwt>=2.10,<3
 # Chunking
 langchain-text-splitters>=1.1,<2
 
+# LLM integration
+langchain-openai>=1,<2
+
 # Database
 alembic
 sqlalchemy>=2

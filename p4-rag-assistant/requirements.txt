@@ -5,6 +5,9 @@ pydantic>=2.9,<3
 pydantic-settings>=2.6,<3
 pyjwt>=2.10,<3
 
+# Chunking
+langchain-text-splitters>=1.1,<2
+
 # Database
 alembic
 sqlalchemy>=2
